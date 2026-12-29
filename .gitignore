@@ -2,6 +2,7 @@
 # Todo lo demás de la carpeta se ignora, incluido lo que se agregue después.
 /*
 !/.gitignore
+!/LICENSE
 !/app/
 
 # Dependencias

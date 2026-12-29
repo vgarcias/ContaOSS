@@ -1,6 +1,7 @@
 {
   "name": "contaoss-pruebas",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "description": "Solo para las pruebas de desarrollo. El programa se construye con Cargo, en portable.",
   "scripts": {

@@ -3,6 +3,7 @@ name = "contaoss"
 version = "1.0.0"
 edition = "2024"
 description = "ContaOSS portátil: contabilidad para México en un solo archivo"
+license = "MIT"
 publish = false
 
 [dependencies]

@@ -36,3 +36,7 @@ Node solo se usa para estas dos últimas pruebas.
 - `src/core`: reglas contables y fiscales, sin pantalla. `books.js` es el único lugar donde un documento se convierte en póliza.
 - `portable`: el programa en Rust; `bridge.js` es lo único que las páginas pueden pedirle.
 - `src/ui`: piezas de pantalla. `src/views`: cada pantalla.
+
+## Licencia
+
+MIT; el texto está en [LICENSE](../LICENSE). Los iconos son de Lucide y conservan sus propias licencias, en [LICENCIAS.txt](LICENCIAS.txt).
