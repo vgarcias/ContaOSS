@@ -1,0 +1,19 @@
+{
+  "name": "contaoss",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Contabilidad de partida doble para México: CFDI 4.0, contabilidad electrónica, DIOT, impuestos y nómina.",
+  "scripts": {
+    "build": "vite build",
+    "test": "node --test --test-force-exit test/core.test.js test/screens.test.js test/desktop.test.js",
+    "desktop": "npm run build && npm --prefix desktop install && npm --prefix desktop start",
+    "package": "npm run build && npm --prefix desktop install && npm --prefix desktop run package",
+    "test:desktop": "npm --prefix desktop test"
+  },
+  "devDependencies": {
+    "vite": "^7.1.0",
+    "lucide": "^0.544.0"
+  },
+  "author": "ContaOSS"
+}

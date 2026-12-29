@@ -1,0 +1,27 @@
+# Este repositorio solo contiene la aplicación de escritorio (app/).
+# Todo lo demás de la carpeta se ignora, incluido lo que se agregue después.
+/*
+!/.gitignore
+!/app/
+
+# Dependencias
+node_modules/
+
+# Archivos generados
+/app/dist/
+/app/release/
+/app/portable/target/
+
+# Datos locales del programa portátil
+ContaOSS-Datos/
+
+# Secretos, registros y archivos del sistema
+.env
+.env.*
+*.pfx
+*.p12
+*.pem
+*.key
+*.log
+.DS_Store
+Thumbs.db

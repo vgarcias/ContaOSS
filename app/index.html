@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>ContaOSS</title>
+  <meta name="description" content="Contabilidad de partida doble para México: CFDI 4.0, contabilidad electrónica, DIOT, impuestos, bancos y nómina, guardada en tu propio equipo.">
+  <meta name="theme-color" content="#f3f4f7">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./src/styles.css">
+  <script>
+    // The chosen theme goes on before the first paint, so there is no flash.
+    try { const t = localStorage.getItem('contaoss:theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch {}
+  </script>
+</head>
+<body>
+  <div id="app"></div>
+  <noscript>ContaOSS necesita JavaScript para funcionar.</noscript>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
