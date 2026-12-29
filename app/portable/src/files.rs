@@ -93,6 +93,8 @@ mod tests {
     fn only_built_in_pages_are_served() {
         assert!(page("/").unwrap().0.starts_with(b"<!doctype html>"));
         assert_eq!(page("/src/main.js").unwrap().1, "text/javascript; charset=utf-8");
+        let notices = std::str::from_utf8(page("/LICENCIAS.txt").unwrap().0).unwrap();
+        for n in ["Lucide", "\nwry ", "\ntao ", "Microsoft Corporation", "Biblioteca estándar de Rust"] { assert!(notices.contains(n), "{n}"); }
         for p in ["/../Cargo.toml", "/src/", "/src/../index.html", "/C:/Windows/win.ini", ""] { assert!(page(p).is_none(), "{p}"); }
     }
 

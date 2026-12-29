@@ -14,6 +14,10 @@ if (-not $kit) { throw 'Falta el SDK de Windows (makeappx.exe).' }
 $bin = $kit.DirectoryName
 $version = [regex]::Match([IO.File]::ReadAllText("$PSScriptRoot\Cargo.toml"), '(?m)^version = "([\d.]+)"').Groups[1].Value
 
+# El programa lleva dentro las licencias de sus bibliotecas; si cambiaron, hay que reunirlas de nuevo.
+node "$PSScriptRoot\..\licencias\reunir.mjs" --comprobar
+if ($LASTEXITCODE) { throw 'Corre «npm run licencias» en app y revisa el cambio antes de publicar.' }
+
 # Sin esto, Rust deja dentro del programa las rutas de quien lo construye.
 $antes = $env:RUSTFLAGS
 $env:RUSTFLAGS = "-C target-feature=+crt-static --remap-path-prefix=$env:USERPROFILE\.cargo=cargo --remap-path-prefix=$env:USERPROFILE\.rustup=rustup --remap-path-prefix=$repo=contaoss"

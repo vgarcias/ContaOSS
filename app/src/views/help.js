@@ -6,6 +6,20 @@ import { shortcuts } from '../ui/shell.js';
 
 const ol = (...x) => h('ol', x.map((t) => h('li', t))); const ul = (...x) => h('ul', x.filter(Boolean).map((t) => h('li', t))); const a = (to, t) => h('a', { href: `#/${to}` }, t); const p = (...x) => h('p', x);
 const web = (href, t) => h('a', { href, target: '_blank', rel: 'noopener noreferrer' }, t);
+const SOURCES = [
+  ['https://www.sat.gob.mx/minisitio/NormatividadRMFyRGCE/normatividad_rmf_rgce2026.html', 'Resolución Miscelánea Fiscal 2026 y sus anexos (SAT)'],
+  ['https://verificacfdi.facturaelectronica.sat.gob.mx/', 'Verificar un CFDI (SAT)'],
+  ['https://www.diputados.gob.mx/LeyesBiblio/ref/lisr.htm', 'Ley del ISR (Cámara de Diputados)'],
+  ['https://www.diputados.gob.mx/LeyesBiblio/ref/liva.htm', 'Ley del IVA (Cámara de Diputados)'],
+  ['https://www.inegi.org.mx/temas/uma/', 'Valor de la UMA (INEGI)'],
+  ['https://www.gob.mx/conasami', 'Salarios mínimos (CONASAMI)'],
+];
+/** The full texts are long, so they are read only when someone opens them. */
+function licenses() {
+  const text = h('pre.licenses', { tabindex: '0', 'aria-label': 'Textos de las licencias' }, 'Cargando…'); let asked = false;
+  const read = async () => { if (asked) return; asked = true; try { const r = await fetch('/LICENCIAS.txt'); if (!r.ok) throw new Error(r.status); text.textContent = await r.text(); } catch { asked = false; text.textContent = 'No se pudieron abrir. También están en el código de ContaOSS, en LICENCIAS.txt.'; } };
+  return h('details', { ontoggle: read }, h('summary', 'Licencias de ContaOSS, sus iconos y bibliotecas'), h('div', text));
+}
 const TOPICS = [
   ['empezar', 'Empezar con tu empresa', () => [ol(['Completa RFC, régimen y código postal en ', a('ajustes', 'Ajustes'), '.'], ['Captura tus saldos iniciales con una póliza de Diario, o impórtala de Excel en ', a('polizas', 'Pólizas'), '.'], ['Carga los XML de tus facturas en el ', a('cfdi', 'Buzón de CFDI'), '.'], ['Importa el estado de cuenta en ', a('bancos', 'Bancos'), ' y relaciona cada movimiento.'], ['Revisa ', a('auditoria', 'Auditoría'), ' y los reportes.'])]],
   ['descarga', 'Bajar tus XML del SAT', () => [ol('Entra al portal de facturas del SAT con tu contraseña o e.firma y elige Consultar facturas emitidas o recibidas.', 'Filtra por fecha, marca las que quieras y descarga el ZIP. Para muchas a la vez usa «Descarga masiva»: pide los XML y también la metadata.', ['Arrastra los ZIP y el TXT de metadata al ', a('cfdi', 'Buzón de CFDI'), '. No hace falta descomprimirlos.']), p('La metadata dice qué CFDI existen y cuáles se cancelaron: el buzón te enseña los que faltan en tus libros.'), p(web('https://portalcfdi.facturaelectronica.sat.gob.mx/', 'Abrir el portal del SAT')), p('ContaOSS no se conecta solo al SAT porque para eso tendría que guardar tu e.firma en un servidor.')]],
@@ -17,5 +31,6 @@ const TOPICS = [
   ['impuestos', 'Impuestos, DIOT y contabilidad electrónica', () => [ul([a('impuestos', 'Impuestos'), ': IVA en flujo de efectivo, ISR provisional según tu régimen y cálculo anual. «Registrar pago» hace la póliza.'], [a('diot', 'DIOT'), ': descarga el TXT del mes y súbelo en el portal. Revisa los avisos.'], [a('contabilidad-electronica', 'Contabilidad electrónica'), ': catálogo, balanza y pólizas en ZIP para el Buzón Tributario.']), p('Son cálculos de apoyo. Las tarifas y valores cambian cada año; confírmalos con tu contador.')]],
   ['nomina', 'Nómina', () => [p(['Agrega a cada persona en ', a('empleados', 'Empleados'), ' y crea la ', a('nomina', 'nómina'), ' del periodo. En «Valores del año» están la UMA, el salario mínimo, el subsidio y tu prima de riesgo.'])]],
   ['seguridad', 'Tus datos, respaldos y varias empresas', () => [ul(`Todo se guarda en ${dataPlace}. Nadie más lo ve y no se manda a ningún servidor.`, `Cada día que trabajas se guarda sola una copia en ${backupPlace}. Se conservan las últimas 30 de cada empresa.`, ['Si el equipo se daña o lo cambias, necesitarás una copia guardada en otro lugar: descarga un ', a('ajustes/respaldo', 'respaldo'), ' con frecuencia.'], fromStore ? 'Para llevarlo a otro equipo, instala ahí ContaOSS y restaura el respaldo.' : 'Para llevarlo a otro equipo, cierra el programa y copia juntos el programa y su carpeta de datos.', 'Toca el nombre de la empresa, arriba a la izquierda, para agregar otra o cambiar.')]],
+  ['avisos', 'Avisos, licencias y referencias', () => [ul('ContaOSS es un proyecto independiente, sin relación con el SAT ni con ninguna otra autoridad.', 'El timbrado es de prueba y no tiene validez fiscal.', 'Los cálculos son de apoyo y no sustituyen a tu contador. Compáralos con la fuente oficial antes de declarar.', 'Se entrega sin garantía, como dice su licencia MIT.'), p('Fuentes oficiales, que se abren en tu navegador:'), ul(...SOURCES.map(([href, t]) => [web(href, t)])), p(web('https://github.com/vgarcias/ContaOSS', 'Código de ContaOSS'), ' · ', web('https://github.com/vgarcias/ContaOSS/blob/main/app/PRIVACIDAD.md', 'Aviso de privacidad')), licenses()]],
 ];
 export function helpPage(main, { id }) { page(main, { title: 'Ayuda', actions: [btn('Atajos de teclado', shortcuts, { ic: 'keyboard' })] }, h('div.help', TOPICS.map(([k, t, body]) => h('details', { open: k === (id || 'empezar') || null, id: `ayuda-${k}` }, h('summary', t), h('div', body()))))); if (id) document.getElementById(`ayuda-${id}`)?.scrollIntoView({ block: 'center' }); }

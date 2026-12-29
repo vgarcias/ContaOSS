@@ -143,8 +143,30 @@ Node solo se usa para estas dos últimas pruebas.
 - `app/portable`: el programa en Rust; `bridge.js` es lo único que las páginas pueden pedirle.
 - `app/src/ui`: piezas de pantalla. `app/src/views`: cada pantalla.
 
+## Referencias y avisos
+
+**Avisos**
+
+- ContaOSS es un proyecto independiente, sin relación con el SAT ni con ninguna otra autoridad.
+- El timbrado es de prueba y no tiene validez fiscal.
+- Los cálculos son de apoyo y no sustituyen a un contador. Compáralos con la fuente oficial antes de declarar.
+- Se entrega sin garantía, como dice la licencia MIT.
+- Privacidad: [PRIVACIDAD.md](app/PRIVACIDAD.md).
+
+**Fuentes oficiales**
+
+- [Resolución Miscelánea Fiscal 2026 y sus anexos](https://www.sat.gob.mx/minisitio/NormatividadRMFyRGCE/normatividad_rmf_rgce2026.html), del SAT.
+- [Verificar un CFDI](https://verificacfdi.facturaelectronica.sat.gob.mx/), del SAT.
+- [Ley del ISR](https://www.diputados.gob.mx/LeyesBiblio/ref/lisr.htm) y [Ley del IVA](https://www.diputados.gob.mx/LeyesBiblio/ref/liva.htm), de la Cámara de Diputados.
+- [Valor de la UMA](https://www.inegi.org.mx/temas/uma/), del INEGI, y [salarios mínimos](https://www.gob.mx/conasami), de la CONASAMI.
+
+**Para quien modifique el programa**
+
+- Para publicar usa `empaquetar.ps1`. Un `cargo build --release` normal deja dentro del `.exe` el nombre de tu usuario de Windows.
+- Si cambian las bibliotecas o la versión de Rust, corre `npm run licencias` en `app`; `empaquetar.ps1` se detiene si falta hacerlo.
+- El paquete de la tienda guarda los datos en otra carpeta solo cuando se abre instalado. Si abres su `.exe` directamente, se comporta como el portátil.
+- No muevas `app/PRIVACIDAD.md`: Microsoft Store enlaza a esa dirección.
+
 ## Licencia
 
-MIT; el texto está en [LICENSE](LICENSE). Los iconos son de Lucide y conservan sus propias licencias, en [LICENCIAS.txt](app/LICENCIAS.txt).
-
-Aviso de privacidad: [PRIVACIDAD.md](app/PRIVACIDAD.md).
+ContaOSS usa la licencia MIT; el texto está en [LICENSE](LICENSE). Los iconos, de Lucide, y las bibliotecas que van dentro del programa conservan las suyas, en [LICENCIAS.txt](app/LICENCIAS.txt). También se leen en el programa, en Ayuda, «Avisos, licencias y referencias».
