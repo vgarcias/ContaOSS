@@ -26,7 +26,7 @@ use wry::{
 /// The address the pages live at. The database belongs to it, so it must never change.
 const HOME: &str = "https://contaoss.localhost/";
 const WEBVIEW2: &str = "https://developer.microsoft.com/es-es/microsoft-edge/webview2/";
-const BACKGROUND: (u8, u8, u8, u8) = (243, 244, 247, 255);
+const BACKGROUND: (u8, u8, u8, u8) = (243, 245, 246, 255);
 
 enum Tell {
     Page(String),

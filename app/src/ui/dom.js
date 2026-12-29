@@ -37,9 +37,5 @@ export function download(data, name, type = 'text/plain') {
 }
 export const pickFiles = (accept, multiple = false) => new Promise((ok) => { const i = h('input', { type: 'file', accept, multiple }); i.style.display = 'none'; document.body.append(i); const end = () => { ok([...i.files]); i.remove(); }; i.addEventListener('change', end); i.addEventListener('cancel', end); i.click(); });
 
-/** The product mark: a sheet with its two balanced columns. */
-export function mark(size = 56) {
-  const id = uid('g'); const t = document.createElement('template');
-  t.innerHTML = `<svg class="mark" xmlns="${SVG}" width="${size}" height="${size}" viewBox="0 0 56 56" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#26b287"/><stop offset=".55" stop-color="#12694f"/><stop offset="1" stop-color="#0b4736"/></linearGradient></defs><rect x="1" y="1" width="54" height="54" rx="12" fill="url(#${id})"/><path d="M16 11h18l8 8v24a3 3 0 0 1-3 3H16a3 3 0 0 1-3-3V14a3 3 0 0 1 3-3z" fill="#f3fbf7"/><path d="M34 11v5a3 3 0 0 0 3 3h5z" fill="#a9dcc8"/><g stroke="#12694f" stroke-width="2.6" stroke-linecap="round"><path d="M18 21h9M18 28h7M18 34h7M31 28h6M31 34h6"/><path d="M18 40.5h19" stroke="#26b287"/></g></svg>`;
-  return t.content.firstChild;
-}
+/** The product mark, from public/logo.svg. */
+export const mark = (width = 112) => h('img.mark', { src: './logo.svg', width, height: Math.round(width * 412 / 880), alt: '' });

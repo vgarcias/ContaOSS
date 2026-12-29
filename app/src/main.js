@@ -77,7 +77,7 @@ let opened = null;
 async function start(fn, button) { if (button) button.disabled = true; try { if (await opened) throw new Error(NO_DB); await fn(); } catch (e) { fail(e); } finally { if (button) button.disabled = false; } }
 function welcome() {
   document.title = 'ContaOSS'; const go = h('button.btn.btn-primary.auth-cta', { type: 'button', onclick: () => start(async () => { const list = await db.companies(); const known = list.find((c) => c.id === mem('last')) || list.at(-1); if (known) await enter(known.id); else setup(); }, go) }, 'Entrar');
-  fill(root, h('main.auth', h('div.auth-card', mark(56), h('h1.auth-title', 'ContaOSS'), h('p.auth-sub', 'Facturas, gastos, bancos, conciliación y reportes fiscales, en tu propio equipo.'), go,
+  fill(root, h('main.auth', h('div.auth-card', mark(132), h('h1.auth-title', 'ContaOSS'), h('p.auth-sub', 'Facturas, gastos, bancos, conciliación y reportes fiscales, en tu propio equipo.'), go,
     h('ul.auth-points', ['Partida doble que siempre cuadra', 'Resultados, balance, flujo, DIOT y balanza para el SAT', 'Tus datos se quedan en tu equipo'].map((t) => h('li', h('span', icon('check', 16)), t))), h('p.auth-foot', '¿Primera vez? ', h('button', { type: 'button', onclick: (e) => start(openSample, e.target) }, 'Ver un ejemplo')))));
 }
 
