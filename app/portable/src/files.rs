@@ -20,9 +20,16 @@ pub fn page(path: &str) -> Option<(&'static [u8], &'static str)> {
     Some((body, kind))
 }
 
-/// The data travels with the program: a folder beside it, which must accept writing.
-pub fn data_dir(exe: &Path) -> io::Result<PathBuf> {
-    let dir = exe.parent().ok_or(io::ErrorKind::NotFound)?.join("ContaOSS-Datos");
+/// The portable data travels with the program. The Microsoft Store keeps programs in a read-only folder and erases their
+/// AppData when they are uninstalled, so there the books live in the person's own folder instead.
+pub fn data_home(exe: &Path, store: bool, user: Option<PathBuf>) -> io::Result<PathBuf> {
+    let place = if store { user } else { exe.parent().map(Path::to_path_buf) };
+    place.filter(|p| !p.as_os_str().is_empty()).ok_or_else(|| io::ErrorKind::NotFound.into())
+}
+
+/// The data folder, which must accept writing.
+pub fn data_dir(home: &Path) -> io::Result<PathBuf> {
+    let dir = home.join("ContaOSS-Datos");
     fs::create_dir_all(&dir)?;
     let probe = dir.join(".prueba");
     fs::write(&probe, b"1")?;
@@ -132,7 +139,11 @@ mod tests {
         let d = folder("datos");
         let exe = d.join("ContaOSS.exe");
         fs::write(&exe, "").unwrap();
-        assert_eq!(data_dir(&exe).unwrap(), d.join("ContaOSS-Datos"));
+        let user = Some(PathBuf::from("C:/Users/alguien"));
+        assert_eq!(data_home(&exe, false, user.clone()).unwrap(), d);
+        assert_eq!(data_home(&exe, true, user.clone()).unwrap(), user.unwrap());
+        assert!(data_home(&exe, true, None).is_err());
+        assert_eq!(data_dir(&d).unwrap(), d.join("ContaOSS-Datos"));
         assert_eq!(fs::read_dir(d.join("ContaOSS-Datos")).unwrap().count(), 0);
         assert!(is_temporary(&exe, &std::env::temp_dir()));
         assert!(!is_temporary(Path::new(env!("CARGO_MANIFEST_DIR")), &std::env::temp_dir()));

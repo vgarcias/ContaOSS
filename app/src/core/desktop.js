@@ -3,8 +3,11 @@ import { backupOf } from './db.js';
 import { today } from './dates.js';
 
 export const desktop = globalThis.desktop || null;
-/** The program keeps everything in a folder of its own, beside it. */
-export const backupPlace = 'la carpeta ContaOSS-Datos, Respaldos, junto al programa';
+/** The program keeps everything in a folder of its own: beside it, or in the person's folder when it comes from the Microsoft Store. */
+export const store = !!desktop?.store;
+const where = store ? 'dentro de tu carpeta de usuario' : 'junto al programa';
+export const dataPlace = `la carpeta ContaOSS-Datos, ${where}`;
+export const backupPlace = `la carpeta ContaOSS-Datos, Respaldos, ${where}`;
 let done = 0; let timer = null; let problem = null; const listeners = new Set();
 export const backupProblem = () => problem;
 export const onBackup = (fn) => listeners.add(fn);

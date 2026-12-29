@@ -115,6 +115,8 @@ cargo build --release
 
 Necesita Rust con las herramientas de C++ de Visual Studio. Deja `app/portable/target/release/contaoss.exe`, un solo archivo de 1.5 MB que no se instala. Ni para construirlo ni para usarlo hace falta Node: las páginas de `app/src` van dentro tal cual y se muestran con WebView2.
 
+Para publicar, `app/portable/empaquetar.ps1` construye el programa sin las rutas de tu equipo y arma el paquete MSIX de Microsoft Store. En la versión de la tienda, `ContaOSS-Datos` va en la carpeta del usuario, porque la del programa es de solo lectura.
+
 - Los datos y las copias diarias se guardan en `ContaOSS-Datos`, junto al programa. Para llevarlos a otro equipo se cierra el programa y se copian los dos.
 - Usa WebView2, que ya viene en Windows 11 y en casi todos los Windows 10. Si falta, el programa lo dice y abre la página para descargarlo.
 - No abre desde un ZIP ni desde una carpeta sin permiso de escritura, porque ahí se perderían los datos.
@@ -144,3 +146,5 @@ Node solo se usa para estas dos últimas pruebas.
 ## Licencia
 
 MIT; el texto está en [LICENSE](LICENSE). Los iconos son de Lucide y conservan sus propias licencias, en [LICENCIAS.txt](app/LICENCIAS.txt).
+
+Aviso de privacidad: [PRIVACIDAD.md](app/PRIVACIDAD.md).

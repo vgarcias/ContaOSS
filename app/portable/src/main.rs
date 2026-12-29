@@ -14,7 +14,8 @@ use tao::{
     window::{Fullscreen, Icon, Window, WindowBuilder},
 };
 use windows_sys::Win32::{
-    Foundation::{ERROR_ALREADY_EXISTS, GetLastError},
+    Foundation::{ERROR_ALREADY_EXISTS, ERROR_INSUFFICIENT_BUFFER, GetLastError},
+    Storage::Packaging::Appx::GetCurrentPackageFullName,
     System::Threading::{CreateEventW, INFINITE, SetEvent, WaitForSingleObject},
     UI::{Shell::ShellExecuteW, WindowsAndMessaging::{ASFW_ANY, AllowSetForegroundWindow, IDYES, MB_DEFBUTTON2, MB_ICONERROR, MB_ICONWARNING, MB_OK, MB_YESNO, MessageBoxW, SW_SHOWNORMAL}},
 };
@@ -47,6 +48,12 @@ fn open_outside(what: &str) {
     unsafe { ShellExecuteW(std::ptr::null_mut(), verb.as_ptr(), what.as_ptr(), null(), null(), SW_SHOWNORMAL); }
 }
 fn open_link(url: &str) { if url.starts_with("https://") { open_outside(url) } }
+
+/// Installed from the Microsoft Store: only those programs have a package name.
+fn from_store() -> bool {
+    let mut len = 0;
+    unsafe { GetCurrentPackageFullName(&mut len, std::ptr::null_mut()) == ERROR_INSUFFICIENT_BUFFER }
+}
 
 /// Two windows over the same books could overwrite each other: the second one only brings the first to the front.
 fn first_here(data: &Path, tell: EventLoopProxy<Tell>) -> bool {
@@ -100,11 +107,11 @@ fn serve(req: Request<Vec<u8>>) -> Response<Cow<'static, [u8]>> {
     Response::builder().status(status).header("Content-Type", kind).header("Cache-Control", "no-store").header("X-Content-Type-Options", "nosniff").body(Cow::Borrowed(body)).unwrap()
 }
 
-fn make_view(window: &Window, context: &mut WebContext, tell: &EventLoopProxy<Tell>) -> wry::Result<WebView> {
+fn make_view(window: &Window, context: &mut WebContext, tell: &EventLoopProxy<Tell>, store: bool) -> wry::Result<WebView> {
     let (ipc, done) = (tell.clone(), tell.clone());
     WebViewBuilder::new_with_web_context(context)
         .with_https_scheme(true).with_custom_protocol("contaoss".into(), |_, req| serve(req))
-        .with_initialization_script_for_main_only(include_str!("bridge.js"), true)
+        .with_initialization_script_for_main_only(include_str!("bridge.js").replace("'STORE'", if store { "true" } else { "false" }), true)
         .with_ipc_handler(move |m| if m.uri().to_string().starts_with(HOME) { let _ = ipc.send_event(Tell::Page(m.into_body())); })
         .with_navigation_handler(|url| { let own = url.starts_with(HOME) || url.starts_with("contaoss://localhost/"); if !own { open_link(&url) } own })
         .with_new_window_req_handler(|url, _| { open_link(&url); NewWindowResponse::Deny })
@@ -127,8 +134,13 @@ fn main() {
         message(0, "Parece que abriste ContaOSS desde un archivo ZIP o una carpeta temporal, y ahí Windows borraría tus datos.\n\nCópialo primero a una carpeta tuya, por ejemplo en Documentos o en una memoria USB, y ábrelo desde ahí.", MB_OK | MB_ICONWARNING);
         return;
     }
-    let data = match files::data_dir(&exe) {
+    let store = from_store();
+    let data = match files::data_home(&exe, store, std::env::home_dir()).and_then(|h| files::data_dir(&h)) {
         Ok(d) => d,
+        Err(e) if store => {
+            message(0, &format!("ContaOSS no pudo crear la carpeta ContaOSS-Datos en tu carpeta de usuario, donde guarda tus datos.\n\nRevisa el espacio en disco y vuelve a intentarlo.\n\n({e})"), MB_OK | MB_ICONERROR);
+            return;
+        }
         Err(e) => {
             message(0, &format!("ContaOSS guarda tus datos junto al programa, pero esta carpeta no permite escribir.\n\nMuévelo a otra, por ejemplo en Documentos o en una memoria USB, y vuelve a abrirlo.\n\n({e})"), MB_OK | MB_ICONERROR);
             return;
@@ -144,7 +156,7 @@ fn main() {
 
     let spot_file = data.join("ventana.json");
     let mut context = WebContext::new(Some(data.join("Navegador")));
-    let made = make_window(&events, Spot::read(&spot_file)).map_err(|e| e.to_string()).and_then(|w| { let v = make_view(&w, &mut context, &tell).map_err(|e| e.to_string())?; Ok((w, v)) });
+    let made = make_window(&events, Spot::read(&spot_file)).map_err(|e| e.to_string()).and_then(|w| { let v = make_view(&w, &mut context, &tell, store).map_err(|e| e.to_string())?; Ok((w, v)) });
     let (window, view) = match made {
         Ok(x) => x,
         Err(e) => { message(0, &format!("ContaOSS no pudo abrir su ventana.\n\nReinicia el equipo y vuelve a intentarlo. Tus datos siguen en su carpeta.\n\n({e})"), MB_OK | MB_ICONERROR); return; }
