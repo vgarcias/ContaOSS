@@ -72,7 +72,7 @@ export function setup() {
     actions: [{ label: 'Usar datos de ejemplo', run: () => openSample() }, { label: 'Crear empresa', primary: true, run: () => { const e = []; if (!c.name.trim()) e.push('Escribe el nombre de la empresa.'); if (rfcProblem(c.rfc)) e.push(rfcProblem(c.rfc)); if (c.cp && !/^\d{5}$/.test(c.cp)) e.push('El código postal tiene 5 dígitos.'); if (e.length) throw Object.assign(new Error(e[0]), { errors: e }); return newCompany(c); } }] });
 }
 
-const NO_DB = desktop ? 'No se pudo abrir la carpeta de datos. Revisa el espacio en disco y vuelve a abrir ContaOSS.' : 'Este navegador no deja guardar datos (quizá es una ventana privada). Ábrelo en una ventana normal.';
+const NO_DB = 'No se pudo abrir la carpeta de datos. Revisa el espacio en disco y vuelve a abrir ContaOSS.';
 let opened = null;
 async function start(fn, button) { if (button) button.disabled = true; try { if (await opened) throw new Error(NO_DB); await fn(); } catch (e) { fail(e); } finally { if (button) button.disabled = false; } }
 function welcome() {
@@ -101,4 +101,3 @@ if (desktop) {
 opened = db.open().then(() => null, (e) => e);
 const resume = mem('open');
 if (resume) opened.then((e) => (e ? Promise.reject(e) : enter(resume))).catch(() => { shell = null; mem('open', null); welcome(); }); else welcome();
-if (import.meta.env?.PROD && !desktop && 'serviceWorker' in navigator && isSecureContext) navigator.serviceWorker.register('./sw.js').catch(() => {});

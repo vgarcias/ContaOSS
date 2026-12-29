@@ -1,1 +1,0 @@
-{ "name": "ContaOSS", "short_name": "ContaOSS", "lang": "es-MX", "start_url": "./", "display": "standalone", "background_color": "#f3f4f7", "theme_color": "#12694f", "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }] }

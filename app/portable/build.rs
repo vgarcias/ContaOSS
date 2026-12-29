@@ -11,7 +11,7 @@ fn walk(dir: &Path, out: &mut Vec<PathBuf>) {
 
 fn main() {
     let app = PathBuf::from(env::var("CARGO_MANIFEST_DIR").unwrap()).parent().unwrap().to_path_buf();
-    let mut files = vec![app.join("index.html"), app.join("public/icon.svg"), app.join("public/manifest.json"), app.join("LICENCIAS.txt")];
+    let mut files = vec![app.join("index.html"), app.join("public/icon.svg"), app.join("LICENCIAS.txt")];
     walk(&app.join("src"), &mut files);
     let mut code = String::from("pub static PAGES: &[(&str, &[u8])] = &[\n");
     for f in &files {

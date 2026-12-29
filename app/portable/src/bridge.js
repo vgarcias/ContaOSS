@@ -6,7 +6,6 @@
   const ask = (kind, d) => new Promise((ok, no) => { const n = ++next; waiting.set(n, { ok, no }); send(kind, { n, ...d }); });
   const fixed = (name, value) => Object.defineProperty(window, name, { value: Object.freeze(value) });
   fixed('desktop', {
-    portable: true,
     backup: (d) => ask('backup', { id: String(d.id), rfc: String(d.rfc || ''), day: String(d.day), text: String(d.text) }),
     openBackups: () => send('open-backups'),
     onClosing: (fn) => { closing = fn; },

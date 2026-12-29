@@ -8,5 +8,5 @@ test('in the desktop program: closing saves, copies the books once, and warns ab
   assert.equal(await closing(), 'saved'); assert.equal(copies.length, 0); btn('Ver un ejemplo').click(); await settle(500); assert.ok(store.txns.size);
   assert.equal(await closing(), 'saved'); assert.equal(copies.length, 1); assert.equal(store.pending.size, 0); assert.equal(readBackup(copies[0].text).records.filter((r) => r[0] === 'txns').length, store.txns.size); await closing(); assert.equal(copies.length, 1, 'sin cambios no se copia otra vez');
   await create('transfer'); await settle(20); assert.equal(await closing(), 'saved'); const i = document.querySelector('.form-overlay textarea'); i.value = 'algo'; i.dispatchEvent(new Ev('input', { bubbles: true })); assert.equal(await closing(), 'editing');
-  location.hash = '#/ajustes/respaldo'; await settle(); assert.match(document.querySelector('.main').textContent, /Documentos, ContaOSS, Respaldos/);
+  location.hash = '#/ajustes/respaldo'; await settle(); assert.match(document.querySelector('.main').textContent, /ContaOSS-Datos, Respaldos, junto al programa/);
 });

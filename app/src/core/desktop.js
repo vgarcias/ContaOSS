@@ -1,11 +1,10 @@
-/** What changes when the pages run inside the desktop program: a dated copy of the books in Documents, and a safe way to close. */
+/** What changes when the pages run inside the desktop program: a dated copy of the books beside it, and a safe way to close. */
 import { backupOf } from './db.js';
 import { today } from './dates.js';
 
 export const desktop = globalThis.desktop || null;
-/** The portable program keeps everything in a folder of its own, beside it. */
-export const portable = !!desktop?.portable;
-export const backupPlace = portable ? 'la carpeta ContaOSS-Datos, Respaldos, junto al programa' : 'Documentos, ContaOSS, Respaldos';
+/** The program keeps everything in a folder of its own, beside it. */
+export const backupPlace = 'la carpeta ContaOSS-Datos, Respaldos, junto al programa';
 let done = 0; let timer = null; let problem = null; const listeners = new Set();
 export const backupProblem = () => problem;
 export const onBackup = (fn) => listeners.add(fn);
