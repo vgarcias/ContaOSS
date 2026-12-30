@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="app/public/logo.svg" alt="Logo de ContaOSS" width="240">
+</p>
+
 # ContaOSS
 
 Programa de escritorio para Windows, hecho en Rust, para llevar la contabilidad en México: CFDI 4.0, contabilidad electrónica (Anexo 24), DIOT, IVA e ISR, bancos, inventario y nómina. Los datos se guardan en el equipo y no se envían a ningún servidor.
