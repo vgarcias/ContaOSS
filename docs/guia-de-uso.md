@@ -180,6 +180,10 @@ Haz la cotización en **Crear**, **Cotización**. Cuando el cliente responda, á
 
 Al final del formulario hay dos secciones que se abren solo si las necesitas: **Carta Porte** y **Comercio Exterior**.
 
+![Formulario de una factura guardada](capturas/factura.png)
+
+Así se ve una factura ya guardada. Abajo a la izquierda está el botón **Más**.
+
 ### Timbrado de prueba
 
 Sirve para practicar cobros, cancelaciones y archivos XML. En la factura guardada, elige **Más**, **Timbrar de prueba**. Si faltan datos, el programa te dice cuáles pide el SAT.
@@ -266,6 +270,10 @@ La lista dice quién debe comprobar, a quién se le debe y quién está a mano.
 ## 6. Buzón de CFDI
 
 El buzón convierte los XML del SAT en documentos y pólizas, para no capturar.
+
+![Buzón de CFDI con comprobantes por contabilizar](capturas/buzon-cfdi.png)
+
+En la empresa de ejemplo el buzón empieza vacío. Los CFDI de la imagen son ficticios y se cargaron solo para mostrarla.
 
 ### Bajar los XML del SAT
 
