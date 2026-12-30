@@ -8,10 +8,6 @@ El programa listo para usar está en la [página de descarga](https://github.com
 
 ¿Es tu primera vez o Windows muestra un aviso? Sigue el manual de abajo.
 
-## Guía de uso
-
-La [guía de uso](docs/guia-de-uso.md) explica paso a paso cómo dar de alta tu empresa, facturar, cargar los XML del SAT, conciliar bancos, calcular impuestos, hacer la nómina y respaldar tus datos.
-
 ## Manual para descargar y abrir ContaOSS
 
 No necesitas saber de computadoras. Son cuatro pasos y se hacen una sola vez.
@@ -111,6 +107,10 @@ Si no coinciden, no abras el archivo: bórralo y descárgalo otra vez.
 4. Abre la versión nueva. Cuando compruebes que están tus datos, puedes borrar el programa anterior.
 
 **No borres la carpeta `ContaOSS-Datos`:** ahí está toda tu contabilidad.
+
+## Guía de uso
+
+La [guía de uso](docs/guia-de-uso.md) explica paso a paso cómo dar de alta tu empresa, facturar, cargar los XML del SAT, conciliar bancos, calcular impuestos, hacer la nómina y respaldar tus datos.
 
 ## Para programadores: construir
 
