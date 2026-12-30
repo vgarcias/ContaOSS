@@ -1,10 +1,11 @@
-# Este repositorio solo contiene la aplicación de escritorio (app/), su README y su licencia.
+# Este repositorio solo contiene la aplicación de escritorio (app/), la guía de uso (docs/), su README y su licencia.
 # Todo lo demás de la carpeta se ignora, incluido lo que se agregue después.
 /*
 !/.gitignore
 !/LICENSE
 !/README.md
 !/app/
+!/docs/
 
 # Dependencias
 node_modules/

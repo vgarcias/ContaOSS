@@ -8,6 +8,10 @@ El programa listo para usar está en la [página de descarga](https://github.com
 
 ¿Es tu primera vez o Windows muestra un aviso? Sigue el manual de abajo.
 
+## Guía de uso
+
+La [guía de uso](docs/guia-de-uso.md) explica paso a paso cómo dar de alta tu empresa, facturar, cargar los XML del SAT, conciliar bancos, calcular impuestos, hacer la nómina y respaldar tus datos.
+
 ## Manual para descargar y abrir ContaOSS
 
 No necesitas saber de computadoras. Son cuatro pasos y se hacen una sola vez.
@@ -64,6 +68,8 @@ Si tus Documentos se sincronizan con OneDrive, es mejor crear la carpeta `ContaO
 Si en lugar de esa ventana aparece **Advertencia de seguridad de Abrir archivo**, haz clic en **Ejecutar**.
 
 Listo. Verás la pantalla con el logo y el botón **Entrar**. Para conocerlo sin capturar nada, elige **Ver un ejemplo**. Normalmente Windows no vuelve a preguntar, salvo cuando descargues una versión nueva.
+
+Lo que sigue, desde dar de alta tu empresa, está en la [guía de uso](docs/guia-de-uso.md).
 
 **Para tenerlo en el escritorio:** haz clic derecho en el archivo, elige **Mostrar más opciones** (solo en Windows 11), **Enviar a**, **Escritorio (crear acceso directo)**. No muevas el archivo solo: tus datos se quedarían en la otra carpeta.
 
